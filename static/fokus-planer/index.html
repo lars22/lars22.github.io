@@ -822,7 +822,7 @@ var MQ=window.matchMedia?window.matchMedia('(max-width:700px)'):null;
 function isMob(){return !!(MQ&&MQ.matches)}
 function mobDate(off){var t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());while(!validDay(d))d=addDays(d,1);var sg=off<0?-1:1,n=Math.abs(off);while(n>0){d=addDays(d,sg);if(validDay(d))n--}return d}
 var filterProj='', memory=null, state=null, view='home', planOff=0, calOff=0, doneOpen=false;
-var APP_VERSION='1.2.4',APP_DATE='Nov 22, 2026';
+var APP_VERSION='1.2.5',APP_DATE='Nov 30, 2026';
 var freshIds={};
 function wantEdit(it){var e=!!freshIds[it.id]&&!(it.note||'').trim();delete freshIds[it.id];return e}
 var tick=null, modalId=null, delArmed=false, toastT=null, toastFn=null, prevOn=false, dragging=false, homeOff=0, calSel=null, calMode='week', monOff=0, modalKind='task';
@@ -880,7 +880,7 @@ function perm(h,ask){
 function setStatus(st,name){
   FS.status=st;if(name)FS.name=name;
   var g=document.querySelector('.gear');
-  if(g){var bad=(st==='none'||st==='reconnect'||st==='error'||st==='unsupported');g.classList.toggle('warn',st==='reconnect'||st==='error');g.title=(st==='reconnect'||st==='error')?'Settings – data file needs attention':'Settings'}
+  if(g){var bad=(st==='none'||st==='reconnect'||st==='error'||st==='unsupported');g.classList.remove('warn');g.title='Settings'}
   var b=$('store');if(!b)return;
   var map={saved:['Saved to file','ok'],saving:['Saving…','ok'],reconnect:['Reconnect data file','warn'],none:['Choose data file','warn'],unsupported:['Browser storage only','warn'],error:['Saving failed','err'],init:['','ok']};
   var m=map[st]||map.init;
@@ -956,6 +956,7 @@ function connectStorage(){
   }).catch(function(){setStatus('none')});
 }
 function autoAsk(){
+  return;
   var asked='';try{asked=localStorage.getItem(KEY+'.asked')}catch(e){}
   if(asked)return;
   try{localStorage.setItem(KEY+'.asked','1')}catch(e){}
@@ -1834,16 +1835,7 @@ function openData(){
     +'<div class="setrow"><div class="sn">Appearance</div>'+segHTML('uiapp',[['system','System'],['light','Light'],['dark','Dark']],UI.appearance)+'</div>'
     +'<div class="setrow"><div><div class="sn">Days in planner</div><div class="sd">Fewer days give each column more room</div></div>'+segHTML('uidays',[['3','3'],['4','4'],['5','5']],String(UI.days))+'</div>'
     ;
-  if(sup||inFrame())h+='<div class="setrow stack"><div><div class="sn">Data file</div><div class="sd">'+statusText()+'</div></div>';
-  if(sup){
-    h+='<div class="row">'
-      +(FS.status==='reconnect'?'<button class="btn primary" data-act="dreconnect">Reconnect</button>':'')
-      +'<button class="btn'+(FS.handle?'':' primary')+'" data-act="dpicknew">'+(FS.handle?'Choose a new file':'Create data file')+'</button>'
-      +'<button class="btn" data-act="dpickold">Open existing file</button></div>'
-      +'<div class="sd">Keep the file in a backed-up folder, e.g. OneDrive or Documents. With a new app version, open the new HTML file and choose “Open existing file” once.</div>';
-  }
-  if(sup||inFrame())h+='</div>';
-  h+='<div class="setrow stack"><div><div class="sn">Backup</div><div class="sd">'+(sup||inFrame()?'Save a copy of your data as a .json file, or restore one. Importing replaces the current data.':'Your data is kept in this browser. It cannot be saved to a file automatically here (use Edge or Chrome for that), so export a backup regularly. Importing replaces the current data.')+'</div></div>'
+  h+='<div class="setrow stack"><div><div class="sn">Backup</div><div class="sd">Your data is kept in this browser. Export a backup regularly. Importing replaces the current data.</div></div>'
     +'<div class="row"><button class="btn" data-act="dexport">Export backup</button><button class="btn" data-act="dimportbtn">Import backup</button><input type="file" id="dFile" accept=".json,application/json" hidden></div></div>'
     +'<div class="setrow"><div><div class="sn">Shortcuts</div><div class="sd">N new task or note · / search · 1–5 switch views</div></div></div>'
     +'<div class="setrow" style="border-bottom:none"><div><div class="sn">Version</div><div class="sd">'+APP_VERSION+' · '+APP_DATE+'</div></div></div>'
