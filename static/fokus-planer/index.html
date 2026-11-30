@@ -485,6 +485,8 @@ ul.list:empty::after{border-radius:14px;border-color:var(--line)}
 :root[data-theme="dark"] .blk{background:hsl(var(--h) calc(var(--s)*.7) 24%);color:var(--ink)}:root[data-theme="dark"] .blk:hover{background:hsl(var(--h) calc(var(--s)*.7) 29%)}:root[data-theme="dark"] .blk .bm{color:var(--muted)}
 .blk.sm{flex-direction:row;align-items:center;padding:2px 9px;border-radius:10px;min-height:24px}
 .blk.sm .bm{display:none}
+.blk.xs{min-height:0;padding:0 9px;border-radius:7px;line-height:1}
+.blk.xs .bt{font-size:11.5px;line-height:1.1}
 .blk.sm .bt{font-size:12.5px}
 
 /* ===== Seitenleiste im Dialog: einheitliche Größen ===== */
@@ -820,7 +822,7 @@ var MQ=window.matchMedia?window.matchMedia('(max-width:700px)'):null;
 function isMob(){return !!(MQ&&MQ.matches)}
 function mobDate(off){var t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());while(!validDay(d))d=addDays(d,1);var sg=off<0?-1:1,n=Math.abs(off);while(n>0){d=addDays(d,sg);if(validDay(d))n--}return d}
 var filterProj='', memory=null, state=null, view='home', planOff=0, calOff=0, doneOpen=false;
-var APP_VERSION='1.2.2',APP_DATE='Nov 22, 2026';
+var APP_VERSION='1.2.3',APP_DATE='Nov 22, 2026';
 var freshIds={};
 function wantEdit(it){var e=!!freshIds[it.id]&&!(it.note||'').trim();delete freshIds[it.id];return e}
 var tick=null, modalId=null, delArmed=false, toastT=null, toastFn=null, prevOn=false, dragging=false, homeOff=0, calSel=null, calMode='week', monOff=0, modalKind='task';
@@ -1445,14 +1447,14 @@ function layoutEntries(rows){
     var s=minOfDay(r.s),e=r.e?minOfDay(r.e):minOfDay(Date.now());
     if(r.e&&ds(new Date(r.e))!==ds(new Date(r.s)))e=1440;
     if(e<=s)e=s+1;
-    return {r:r,s:s,e:e};
+    return {r:r,s:s,e:e,ve:e};
   }).sort(function(a,b){return a.s-b.s});
   var cluster=[],clEnd=-1,colEnds=[];
   function flush(){var n=0;cluster.forEach(function(x){if(x.col+1>n)n=x.col+1});cluster.forEach(function(x){x.cols=n});cluster=[];colEnds=[];clEnd=-1}
   items.forEach(function(it){
     if(cluster.length&&it.s>=clEnd)flush();
     var c=0;while(colEnds[c]!==undefined&&colEnds[c]>it.s)c++;
-    colEnds[c]=it.e;it.col=c;cluster.push(it);clEnd=Math.max(clEnd,it.e);
+    colEnds[c]=it.ve;it.col=c;cluster.push(it);clEnd=Math.max(clEnd,it.ve);
   });
   if(cluster.length)flush();
   return items;
@@ -1462,7 +1464,7 @@ function blocksHTML(rows,range){
   layoutEntries(rows).forEach(function(it){
     var r=it.r,th=r.t.project&&state.projects[r.t.project],w=100/it.cols,dur=it.e-it.s;
     var top=Math.max(0,(it.s-from)/span*100),ht=Math.max(1,(Math.min(it.e,range[1]*60)-Math.max(it.s,from))/span*100);
-    h+='<button type="button" class="blk'+(dur<45?' sm':'')+'" data-act="open" data-id="'+r.t.id+'" title="'+esc(r.t.title)+'" style="top:'+top+'%;height:'+ht+'%;left:calc('+(it.col*w)+'% + 3px);width:calc('+w+'% - 6px);--h:'+(th?th.hue:215)+';--s:'+(th?44:22)+'%">'
+    h+='<button type="button" class="blk'+(dur<45?' sm':'')+(dur<20?' xs':'')+'" data-act="open" data-id="'+r.t.id+'" title="'+esc(r.t.title)+'" style="top:calc('+top+'% + 1px);height:calc('+ht+'% - 2px);left:calc('+(it.col*w)+'% + 3px);width:calc('+w+'% - 6px);--h:'+(th?th.hue:215)+';--s:'+(th?44:22)+'%">'
       +'<span class="bt">'+esc(r.t.title)+'</span><span class="bm">'+clk(r.s)+' – '+(r.e?clk(r.e):'running')+(r.e?' · '+fmtMin(Math.max(1,Math.round(dur)))  :'')+'</span></button>';
   });
   return h;
