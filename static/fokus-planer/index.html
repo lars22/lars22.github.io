@@ -822,7 +822,7 @@ var MQ=window.matchMedia?window.matchMedia('(max-width:700px)'):null;
 function isMob(){return !!(MQ&&MQ.matches)}
 function mobDate(off){var t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());while(!validDay(d))d=addDays(d,1);var sg=off<0?-1:1,n=Math.abs(off);while(n>0){d=addDays(d,sg);if(validDay(d))n--}return d}
 var filterProj='', memory=null, state=null, view='home', planOff=0, calOff=0, doneOpen=false;
-var APP_VERSION='1.2.3',APP_DATE='Nov 22, 2026';
+var APP_VERSION='1.2.4',APP_DATE='Nov 22, 2026';
 var freshIds={};
 function wantEdit(it){var e=!!freshIds[it.id]&&!(it.note||'').trim();delete freshIds[it.id];return e}
 var tick=null, modalId=null, delArmed=false, toastT=null, toastFn=null, prevOn=false, dragging=false, homeOff=0, calSel=null, calMode='week', monOff=0, modalKind='task';
@@ -1430,7 +1430,7 @@ function trackedOn(key){
   return rows;
 }
 function dayTotal(rows){var s=0;rows.forEach(function(r){s+=(r.e||Date.now())-r.s});return Math.round(s/60000)}
-var DAY_FROM=7, DAY_TO=18;
+var DAY_FROM=7, DAY_TO=17;
 function minOfDay(ms){var d=new Date(ms);return d.getHours()*60+d.getMinutes()}
 function dayRange(lists){
   var a=DAY_FROM,b=DAY_TO;
