@@ -820,7 +820,7 @@ var MQ=window.matchMedia?window.matchMedia('(max-width:700px)'):null;
 function isMob(){return !!(MQ&&MQ.matches)}
 function mobDate(off){var t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());while(!validDay(d))d=addDays(d,1);var sg=off<0?-1:1,n=Math.abs(off);while(n>0){d=addDays(d,sg);if(validDay(d))n--}return d}
 var filterProj='', memory=null, state=null, view='home', planOff=0, calOff=0, doneOpen=false;
-var APP_VERSION='1.1.0',APP_DATE='Nov 22, 2026';
+var APP_VERSION='1.2.0',APP_DATE='Nov 22, 2026';
 var freshIds={};
 function wantEdit(it){var e=!!freshIds[it.id]&&!(it.note||'').trim();delete freshIds[it.id];return e}
 var tick=null, modalId=null, delArmed=false, toastT=null, toastFn=null, prevOn=false, dragging=false, homeOff=0, calSel=null, calMode='week', monOff=0, modalKind='task';
@@ -1656,10 +1656,15 @@ function bindDrag(){
 }
 function idsOf(el){return Array.prototype.map.call(el.querySelectorAll(':scope > li.card'),function(li){return li.dataset.id})}
 function syncFromDOM(){
+  var before=JSON.stringify({b:state.backlog,p:state.plan});
   var bl=$('backlogList');
   if(bl)state.backlog=idsOf(bl);
   document.querySelectorAll('ul.list[data-day]').forEach(function(el){state.plan[el.dataset.day]=idsOf(el)});
   persist();renderBoard();
+  if(JSON.stringify({b:state.backlog,p:state.plan})!==before){
+    var old=JSON.parse(before);
+    toast('Moved','Undo',function(){state.backlog=old.b;state.plan=old.p;persist();renderBoard()});
+  }
 }
 
 /* ---------- Hinweis ---------- */
@@ -1838,6 +1843,7 @@ function openData(){
   if(sup||inFrame())h+='</div>';
   h+='<div class="setrow stack"><div><div class="sn">Backup</div><div class="sd">'+(sup||inFrame()?'Save a copy of your data as a .json file, or restore one. Importing replaces the current data.':'Your data is kept in this browser. It cannot be saved to a file automatically here (use Edge or Chrome for that), so export a backup regularly. Importing replaces the current data.')+'</div></div>'
     +'<div class="row"><button class="btn" data-act="dexport">Export backup</button><button class="btn" data-act="dimportbtn">Import backup</button><input type="file" id="dFile" accept=".json,application/json" hidden></div></div>'
+    +'<div class="setrow"><div><div class="sn">Shortcuts</div><div class="sd">N new task or note · / search · 1–5 switch views</div></div></div>'
     +'<div class="setrow" style="border-bottom:none"><div><div class="sn">Version</div><div class="sd">'+APP_VERSION+' · '+APP_DATE+'</div></div></div>'
     +'<div class="row" style="justify-content:flex-end"><button class="btn primary" data-act="mclose">Close</button></div>'
     +'</div></div>';
@@ -1875,7 +1881,7 @@ function showTimerPrompt(t,g,hb){
   $('modalRoot').innerHTML='<div class="overlay center" style="z-index:80"><div class="dialog" role="dialog" aria-label="Timer still running" style="max-width:480px"><h3>Timer still running</h3>'
     +'<p class="hint" style="margin:0">“'+esc(t.title)+'” has been running since '+fmtDay(new Date(g.s))+' '+clk(g.s)+'. The planner was last active at '+clk(hb)+'. When did you stop?</p>'
     +'<div class="row" style="flex-wrap:wrap;gap:8px">'+(canTrim?'<button class="btn primary" data-act="tstop" data-at="'+hb+'">Stop at '+clk(hb)+'</button>':'')
-    +'<button class="btn'+(canTrim?'':' primary')+'" data-act="tstop" data-at="'+now+'">Stop now</button><button class="btn" data-act="tkeep">Keep running</button></div></div></div>';
+    +'<button class="btn'+(canTrim?'':' primary')+'" data-act="tstop" data-at="'+now+'">Stop now</button><button class="btn" data-act="tkeep">Keep running</button><button class="btn" data-act="tmanual">Enter time manually</button></div></div></div>';
 }
 setInterval(function(){
   var t=state.active&&state.tasks[state.active];if(!t||!running(t)||promptOpen)return;
@@ -2004,7 +2010,8 @@ function bind(){
         delete state.notes[modalId];modalId=null;$('modalRoot').innerHTML='';persist();renderBoard();
         toast('Note deleted','Undo',function(){state.notes[dnid]=dnote;persist();renderBoard()});break;
       case 'ldel':
-        t=state.tasks[modalId];t.log.splice(+el.dataset.i,1);editLogIdx=null;logFormState();persist();drawLog();break;
+        t=state.tasks[modalId];var lgi=+el.dataset.i,lgx=t.log.splice(lgi,1)[0],lgt=t;editLogIdx=null;logFormState();persist();drawLog();
+        toast('Time deleted','Undo',function(){lgt.log.splice(Math.min(lgi,lgt.log.length),0,lgx);persist();if(modalId===lgt.id)drawLog();renderBoard()});break;
       case 'ledit':
         t=state.tasks[modalId];var lg=t.log[+el.dataset.i];if(!lg||!lg.e)break;
         editLogIdx=+el.dataset.i;$('lDate').value=ds(new Date(lg.s));$('lRange').value=clk(lg.s)+'-'+clk(lg.e);
@@ -2015,7 +2022,7 @@ function bind(){
       case 'open':openModal(id);break;
       case 'focus':startFocus(id);break;
       case 'toggleDone':doneOpen=!doneOpen;renderBoard();break;
-      case 'reopen':reopen(id);renderBoard();toast('Reopened');break;
+      case 'reopen':reopen(id);renderBoard();toast('Reopened','Undo',function(){finishTask(id);renderBoard()});break;
       case 'toastAct':if(toastFn)toastFn();$('toast').classList.remove('show');break;
       case 'data':openData();break;
       case 'settings':openSettings();break;
@@ -2070,6 +2077,11 @@ function bind(){
         t=state.tasks[state.active];
         if(t&&running(t)){var tg=t.log[t.log.length-1];tg.e=Math.max(+el.dataset.at,tg.s+1000)}
         promptOpen=false;state.hb=Date.now();$('modalRoot').innerHTML='';persist();paintFocus();renderBoard();break;
+      case 'tmanual':
+        t=state.tasks[state.active];
+        if(t&&running(t))t.log.pop();
+        state.active=null;promptOpen=false;state.hb=Date.now();$('modalRoot').innerHTML='';closeFocus();persist();renderBoard();
+        if(t){openModal(t.id);toast('Timer discarded. Add your time below.')}break;
       case 'tkeep':
         promptOpen=false;state.hb=Date.now();$('modalRoot').innerHTML='';
         t=state.tasks[state.active];if(t&&!splitMidnight(t))persist();renderBoard();break;
@@ -2190,6 +2202,10 @@ function bind(){
       return;
     }
     if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.act==='toggleDone'){e.preventDefault();doneOpen=!doneOpen;renderBoard();return}
+    if(!e.metaKey&&!e.ctrlKey&&!e.altKey&&tag!=='input'&&tag!=='textarea'&&tag!=='select'&&!modalId&&!$('modalRoot').innerHTML){
+      if(e.key==='/'){var si=$('taskSearch')||$('noteSearch')||$('doneSearch');if(si){e.preventDefault();si.focus()}return}
+      if(e.key>='1'&&e.key<='5'&&!state.active){e.preventDefault();setView(VIEWS[+e.key-1]);return}
+    }
     if(e.key==='n'&&tag!=='input'&&tag!=='textarea'&&tag!=='select'&&!modalId&&!state.active&&!e.metaKey&&!e.ctrlKey){
       e.preventDefault();
       if(view==='notizen'){var ni=$('newNoteInput');if(ni)ni.focus();return}
