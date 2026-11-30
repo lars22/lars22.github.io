@@ -820,7 +820,7 @@ var MQ=window.matchMedia?window.matchMedia('(max-width:700px)'):null;
 function isMob(){return !!(MQ&&MQ.matches)}
 function mobDate(off){var t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());while(!validDay(d))d=addDays(d,1);var sg=off<0?-1:1,n=Math.abs(off);while(n>0){d=addDays(d,sg);if(validDay(d))n--}return d}
 var filterProj='', memory=null, state=null, view='home', planOff=0, calOff=0, doneOpen=false;
-var APP_VERSION='1.2.0',APP_DATE='Nov 22, 2026';
+var APP_VERSION='1.2.1',APP_DATE='Nov 22, 2026';
 var freshIds={};
 function wantEdit(it){var e=!!freshIds[it.id]&&!(it.note||'').trim();delete freshIds[it.id];return e}
 var tick=null, modalId=null, delArmed=false, toastT=null, toastFn=null, prevOn=false, dragging=false, homeOff=0, calSel=null, calMode='week', monOff=0, modalKind='task';
@@ -1816,11 +1816,13 @@ function statusText(){
   if(!fsSupported())return 'This browser cannot write files directly. Use Edge or Chrome, or export backups regularly.';
   return 'Right now your data only lives in this browser and disappears when site data is cleared. Create a data file to keep it safe.';
 }
-var UI={appearance:'system',compact:true,days:5};
-try{var _u=JSON.parse(localStorage.getItem('fokusplaner.ui')||'null');if(_u){UI.appearance=_u.appearance||'system';UI.days=Math.min(5,Math.max(3,+_u.days||5))}}catch(e){}
+var UI={appearance:'system',compact:true,days:5,size:'m'};
+var SIZES={s:.92,m:1,l:1.15};
+try{var _u=JSON.parse(localStorage.getItem('fokusplaner.ui')||'null');if(_u){UI.appearance=_u.appearance||'system';UI.days=Math.min(5,Math.max(3,+_u.days||5));if(SIZES[_u.size])UI.size=_u.size}}catch(e){}
 function applyUI(){
   var r=document.documentElement;
   if(UI.appearance==='system')r.removeAttribute('data-theme');else r.setAttribute('data-theme',UI.appearance);
+  r.style.zoom=isMob()?'':(UI.size==='m'?'':SIZES[UI.size]);
   document.body.classList.toggle('compact',!!UI.compact);
   try{localStorage.setItem('fokusplaner.ui',JSON.stringify(UI))}catch(e){}
 }
@@ -1831,6 +1833,7 @@ function openData(){
     +'<h3>Settings</h3>'
     +'<div class="setrow"><div class="sn">Appearance</div>'+segHTML('uiapp',[['system','System'],['light','Light'],['dark','Dark']],UI.appearance)+'</div>'
     +'<div class="setrow"><div><div class="sn">Days in planner</div><div class="sd">Fewer days give each column more room</div></div>'+segHTML('uidays',[['3','3'],['4','4'],['5','5']],String(UI.days))+'</div>'
+    +'<div class="setrow"><div><div class="sn">Text size</div><div class="sd">Scales the whole app</div></div>'+segHTML('uisize',[['s','Small'],['m','Medium'],['l','Large']],UI.size)+'</div>'
     ;
   if(sup||inFrame())h+='<div class="setrow stack"><div><div class="sn">Data file</div><div class="sd">'+statusText()+'</div></div>';
   if(sup){
@@ -1930,7 +1933,7 @@ function toggleLine(t,line){
 
 /* ---------- Events ---------- */
 function bind(){
-  if(MQ&&MQ.addEventListener)MQ.addEventListener('change',function(){renderBoard()});
+  if(MQ&&MQ.addEventListener)MQ.addEventListener('change',function(){applyUI();renderBoard()});
   window.addEventListener('hashchange',function(){
     var v=(location.hash||'').replace('#','');
     if(VIEWS.indexOf(v)>-1&&v!==view){view=v;renderBoard()}
@@ -2027,6 +2030,7 @@ function bind(){
       case 'data':openData();break;
       case 'settings':openSettings();break;
       case 'uiapp':UI.appearance=el.dataset.v;applyUI();openSettings();break;
+      case 'uisize':UI.size=el.dataset.v;applyUI();openSettings();break;
       case 'uidays':UI.days=+el.dataset.v;planOff=0;applyUI();openSettings();break;
       case 'mclose':if(modalId)closeModal();else{$('modalRoot').innerHTML='';renderBoard()}break;
       case 'mb':wrapSel(($('mNote')||$('fEdit')),'**','**');break;
