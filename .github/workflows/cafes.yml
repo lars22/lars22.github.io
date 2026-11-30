@@ -31,12 +31,15 @@ jobs:
           shopt -s nullglob nocaseglob
           files=(karte/bilder/*.jpg karte/bilder/*.jpeg karte/bilder/*.png karte/bilder/*.webp)
           [ ${#files[@]} -eq 0 ] && { echo "Keine Bilder."; exit 0; }
-          command -v mogrify >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
+          command -v magick >/dev/null || command -v mogrify >/dev/null || { sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick; }
+          # ImageMagick 7 („magick …“) oder 6 (einzelne Befehle)
+          IM=""; command -v magick >/dev/null && IM="magick"
           for f in "${files[@]}"; do
-            read -r w h < <(identify -format '%w %h' "$f[0]")
-            if [ "$w" -gt 1600 ] || [ "$h" -gt 1600 ]; then
+            dims=$($IM identify -format '%w %h\n' "$f[0]" 2>/dev/null) || { echo "Übersprungen (nicht lesbar): $f"; continue; }
+            read -r w h <<< "$dims"
+            if [ "${w:-0}" -gt 1600 ] || [ "${h:-0}" -gt 1600 ]; then
               echo "Verkleinere $f ($w×$h)"
-              mogrify -auto-orient -resize '1600x1600>' -strip -quality 82 "$f"
+              $IM mogrify -auto-orient -resize '1600x1600>' -strip -quality 82 "$f"
             fi
           done
 
