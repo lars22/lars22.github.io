@@ -1,5 +1,5 @@
 ---
-name: "Public Coffee Roasters"
+name: "Public Coffee Roasters Wexstraße"
 kategorie: "cafe"
 area: "Hamburg"
 address: "Wexstraße 28, 20355 Hamburg"

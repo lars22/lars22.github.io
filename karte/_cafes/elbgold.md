@@ -1,5 +1,5 @@
 ---
-name: "elbgold"
+name: "elbgold Schanze"
 kategorie: "cafe"
 area: "Hamburg"
 address: "Lagerstraße 34c, 20357 Hamburg"

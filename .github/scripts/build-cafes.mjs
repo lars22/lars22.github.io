@@ -101,7 +101,7 @@ for (const { cafe, file, queries } of geocode) {
     await new Promise(res => setTimeout(res, 1100));
     if (hit) break;
   }
-  if (!hit) { errors.push(`${cafe.id}: Koordinaten nicht gefunden – bitte lat/lng eintragen (in Google Maps lange auf den Ort drücken)`); continue; }
+  if (!hit) { console.log(`::warning::${cafe.id}: Koordinaten nicht gefunden – Ort wird vorerst nicht angezeigt. Bitte lat/lng eintragen (in Google Maps lange auf den Ort drücken).`); cafe.skip = true; continue; }
   cafe.lat = Number(Number(hit.lat).toFixed(7)); cafe.lng = Number(Number(hit.lon).toFixed(7));
   // In die Datei schreiben, damit nicht jedes Mal neu gesucht wird
   const text = readFileSync(file, 'utf8').replace(/\r\n/g, '\n').replace(/^(lat|lng):.*\n/gm, '');
@@ -126,5 +126,5 @@ for (const { cafe, url } of downloads) {
     console.log(`Bild für ${cafe.id} nicht geladen (${e.message}), Link wird direkt verwendet.`);
   }
 }
-writeFileSync(out, JSON.stringify(cafes, null, 2) + '\n');
+writeFileSync(out, JSON.stringify(cafes.filter(c => !c.skip), null, 2) + '\n');
 console.log(`${cafes.length} Café(s) nach ${out} geschrieben.`);
