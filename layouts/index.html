@@ -32,8 +32,15 @@
 
     <div class="post-content"{{ with $e.Params.language }} lang="{{ . }}"{{ end }}>
       {{- /* erstes Foto sofort, alle weiteren erst beim Scrollen */ -}}
-      {{ if $i }}{{ $e.Content | replaceRE "<img " "<img loading=\"lazy\" decoding=\"async\" " | safeHTML }}{{ else }}{{ $e.Content }}{{ end }}
-      {{ with $e.Params.location }}<p>📍 {{ . }}</p>{{ end }}
+      {{- /* Artikel mit der Zeile "<!--more-->": hier nur der Teil davor, darunter "Read more" */ -}}
+      {{ $more := findRE "<!--more-->" $e.RawContent }}
+      {{ $body := cond (gt (len $more) 0) $e.Summary $e.Content }}
+      {{ if $i }}{{ $body | replaceRE "<img " "<img loading=\"lazy\" decoding=\"async\" " | safeHTML }}{{ else }}{{ $body }}{{ end }}
+      {{ if $more }}
+        <p><a class="nav-link" href="{{ $e.RelPermalink }}">Read more →</a></p>
+      {{ else }}
+        {{ with $e.Params.location }}<p>📍 {{ . }}</p>{{ end }}
+      {{ end }}
     </div>
   </div>
   {{ end }}
