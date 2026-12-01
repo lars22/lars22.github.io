@@ -1,5 +1,16 @@
 [
   {
+    "id": "1407-breakfast-club",
+    "name": "1407 Breakfast Club",
+    "area": "Hamburg",
+    "address": "Osterstraße 50, 20259 Hamburg",
+    "lat": 53.5752434,
+    "lng": 9.9573674,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
     "id": "24grad",
     "name": "24grad",
     "area": "Hannover",
@@ -11,6 +22,17 @@
     "favorite": true
   },
   {
+    "id": "basement-coffee",
+    "name": "Basement Coffee",
+    "area": "Hamburg",
+    "address": "Beim Grünen Jäger 3, 20359 Hamburg",
+    "lat": 53.5567719,
+    "lng": 9.9627121,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
     "id": "bean-there",
     "name": "Bean There",
     "area": "Hamburg",
@@ -18,6 +40,17 @@
     "lat": 53.5846935,
     "lng": 10.013285,
     "text": "Sehr guter Kaffee und eine entspannte Atmosphäre zum Verweilen.",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "black-hat-coffee",
+    "name": "Black Hat Coffee",
+    "area": "Hamburg",
+    "address": "Eppendorfer Weg 66, 20259 Hamburg",
+    "lat": 53.5730636,
+    "lng": 9.9605939,
+    "text": "",
     "kategorie": "cafe",
     "favorite": false
   },
@@ -44,6 +77,17 @@
     "favorite": false
   },
   {
+    "id": "bruehwerk",
+    "name": "Brühwerk",
+    "area": "Hamburg",
+    "address": "Ferdinandstraße 40a, 20095 Hamburg",
+    "lat": 53.5536308,
+    "lng": 9.9988732,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
     "id": "cafe-roots",
     "name": "Café Roots",
     "area": "Hamburg",
@@ -51,6 +95,39 @@
     "lat": 53.5807019,
     "lng": 9.9685609,
     "text": "Schickes Café mit gutem Essen – ideal zum Brunchen.",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "cafe-sueno",
+    "name": "Café Sueño",
+    "area": "Hamburg",
+    "address": "Rothenbaumchaussee 2, 20148 Hamburg",
+    "lat": 53.5623221,
+    "lng": 9.9902137,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "codos-altona",
+    "name": "CODOS Altona",
+    "area": "Hamburg",
+    "address": "Große Bergstraße 247, 22767 Hamburg",
+    "lat": 53.5522276,
+    "lng": 9.9396381,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "codos-roastery",
+    "name": "CODOS Roastery",
+    "area": "Hamburg",
+    "address": "Bahrenfelder Straße 137–139, 22765 Hamburg",
+    "lat": 53.5534337,
+    "lng": 9.9289534,
+    "text": "",
     "kategorie": "cafe",
     "favorite": false
   },
@@ -66,13 +143,90 @@
     "favorite": false
   },
   {
+    "id": "elbgold-city",
+    "name": "elbgold City",
+    "area": "Hamburg",
+    "address": "Schauenburgerstraße 50, 20095 Hamburg",
+    "lat": 53.5496155,
+    "lng": 9.9930559,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "elbgold-eppendorf",
+    "name": "elbgold Eppendorf",
+    "area": "Hamburg",
+    "address": "Eppendorfer Baum 26, 20249 Hamburg",
+    "lat": 53.5840001,
+    "lng": 9.9839534,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "elbgold-ottensen",
+    "name": "elbgold Ottensen",
+    "area": "Hamburg",
+    "address": "Ottenser Hauptstraße 35, 22765 Hamburg",
+    "lat": 53.5518584,
+    "lng": 9.9293715,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "elbgold-winterhude",
+    "name": "elbgold Winterhude",
+    "area": "Hamburg",
+    "address": "Mühlenkamp 59, 22303 Hamburg",
+    "lat": 53.5830587,
+    "lng": 10.0097343,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
     "id": "elbgold",
-    "name": "elbgold",
+    "name": "elbgold Schanze",
     "area": "Hamburg",
     "address": "Lagerstraße 34c, 20357 Hamburg",
     "lat": 53.5631541,
     "lng": 9.9669229,
     "text": "Viele Filialen in Hamburg. Guter, selbst gerösteter Kaffee und leckere Franzbrötchen.",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "goldenblack",
+    "name": "goldenblack",
+    "area": "Hamburg",
+    "address": "Karolinenstraße 16, 20357 Hamburg",
+    "lat": 53.5587332,
+    "lng": 9.9751293,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "marshall-street-eimsbuettel",
+    "name": "Marshall Street Coffee Eimsbüttel",
+    "area": "Hamburg",
+    "address": "Waterloostraße 7, 22769 Hamburg",
+    "lat": 53.5669553,
+    "lng": 9.9564607,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "marshall-street",
+    "name": "Marshall Street Coffee",
+    "area": "Hamburg",
+    "address": "Schopenstehl 30, 20095 Hamburg",
+    "lat": 53.5486981,
+    "lng": 9.9981413,
+    "text": "",
     "kategorie": "cafe",
     "favorite": false
   },
@@ -88,8 +242,85 @@
     "favorite": false
   },
   {
+    "id": "noor-coffee",
+    "name": "Noor Coffee",
+    "area": "Hamburg",
+    "address": "Preystraße 13, 22303 Hamburg",
+    "lat": 53.58303,
+    "lng": 10.0144839,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "nord-coast-eimsbuettel",
+    "name": "Nord Coast Coffee Eimsbüttel",
+    "area": "Hamburg",
+    "address": "Eppendorfer Weg 171, 20253 Hamburg",
+    "lat": 53.579736,
+    "lng": 9.9662831,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "nord-coast-eppendorf",
+    "name": "Nord Coast Coffee Eppendorf",
+    "area": "Hamburg",
+    "address": "Eppendorfer Baum 20 (Eingang Isestraße), 20249 Hamburg",
+    "lat": 53.5832074,
+    "lng": 9.9856398,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "nord-coast-roastery",
+    "name": "Nord Coast Coffee Roastery",
+    "area": "Hamburg",
+    "address": "Deichstraße 9, 20459 Hamburg",
+    "lat": 53.5465362,
+    "lng": 9.988126,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "planten-coffee",
+    "name": "Planten Coffee",
+    "area": "Hamburg",
+    "address": "Esplanade 23, 20354 Hamburg",
+    "lat": 53.5578303,
+    "lng": 9.9901291,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "playground-coffee",
+    "name": "Playground Coffee",
+    "area": "Hamburg",
+    "address": "Detlev-Bremer-Straße 21, 20359 Hamburg",
+    "lat": 53.5516477,
+    "lng": 9.9654331,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
+    "id": "public-coffee-roasters-lappenbergsallee",
+    "name": "Public Coffee Roasters Lappenbergsallee",
+    "area": "Hamburg",
+    "address": "Lappenbergsallee 43, 20257 Hamburg",
+    "lat": 53.5775506,
+    "lng": 9.9416122,
+    "text": "",
+    "kategorie": "cafe",
+    "favorite": false
+  },
+  {
     "id": "public-coffee-roasters",
-    "name": "Public Coffee Roasters",
+    "name": "Public Coffee Roasters Wexstraße",
     "area": "Hamburg",
     "address": "Wexstraße 28, 20355 Hamburg",
     "lat": 53.5514309,
