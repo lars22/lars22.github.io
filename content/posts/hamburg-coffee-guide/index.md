@@ -46,10 +46,8 @@ cafes:
     text: ""
 ---
 
-![Placeholder image](placeholder.jpg)
+{{< cafe-slider >}}
 
 A curated list of third-wave cafés in Hamburg. Hamburg is a coffee city and has great places to get a good cup of coffee.
 
 <!--more-->
-
-{{< cafe-slider >}}

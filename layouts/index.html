@@ -35,7 +35,7 @@
       {{- /* Artikel mit der Zeile "<!--more-->": hier nur der Teil davor, darunter "Read more" */ -}}
       {{ $more := findRE "<!--more-->" $e.RawContent }}
       {{ $body := cond (gt (len $more) 0) $e.Summary $e.Content }}
-      {{ if $i }}{{ $body | replaceRE "<img " "<img loading=\"lazy\" decoding=\"async\" " | safeHTML }}{{ else }}{{ $body }}{{ end }}
+      {{ if $i }}{{ $body | replaceRE " loading=\"lazy\" decoding=\"async\"" "" | replaceRE "<img " "<img loading=\"lazy\" decoding=\"async\" " | safeHTML }}{{ else }}{{ $body }}{{ end }}
       {{ if $more }}
         <p><a class="nav-link" href="{{ $e.RelPermalink }}">Read more →</a></p>
       {{ else }}
