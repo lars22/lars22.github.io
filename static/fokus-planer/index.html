@@ -485,6 +485,8 @@ ul.list:empty::after{border-radius:14px;border-color:var(--line)}
 :root[data-theme="dark"] .blk{background:hsl(var(--h) calc(var(--s)*.7) 24%);color:var(--ink)}:root[data-theme="dark"] .blk:hover{background:hsl(var(--h) calc(var(--s)*.7) 29%)}:root[data-theme="dark"] .blk .bm{color:var(--muted)}
 .blk.sm{flex-direction:row;align-items:center;padding:2px 9px;border-radius:10px;min-height:24px}
 .blk.sm .bm{display:none}
+.dialog .row.prow{flex-wrap:nowrap;gap:8px;justify-content:flex-start}
+.dialog .row.prow .btn{white-space:nowrap;flex:0 0 auto;width:auto}
 .blk.xs{min-height:0;padding:0 9px;border-radius:7px;line-height:1}
 .blk.xs .bt{font-size:11.5px;line-height:1.1}
 .blk.sm .bt{font-size:12.5px}
@@ -781,6 +783,7 @@ body.compact .col .dayhead{margin-bottom:0}
   .dfilters .btn{grid-column:1/-1;justify-self:start;border:none;background:none;box-shadow:none;padding:0;color:var(--muted);text-decoration:underline}
   .kpis.k3{grid-template-columns:1fr 1fr}
   .kpis.k3>*:nth-child(3){grid-column:1/-1}
+  .dialog .row.prow{flex-wrap:wrap}
   .overlay,.overlay.center{padding:0;align-items:stretch}
   .dialog,.dialog.big{max-width:none;width:100%;min-height:100dvh;height:auto;max-height:none;border-radius:0;border:none}
 }
@@ -822,7 +825,7 @@ var MQ=window.matchMedia?window.matchMedia('(max-width:700px)'):null;
 function isMob(){return !!(MQ&&MQ.matches)}
 function mobDate(off){var t=new Date(),d=new Date(t.getFullYear(),t.getMonth(),t.getDate());while(!validDay(d))d=addDays(d,1);var sg=off<0?-1:1,n=Math.abs(off);while(n>0){d=addDays(d,sg);if(validDay(d))n--}return d}
 var filterProj='', memory=null, state=null, view='home', planOff=0, calOff=0, doneOpen=false;
-var APP_VERSION='1.2.5',APP_DATE='Nov 30, 2026';
+var APP_VERSION='1.2.6',APP_DATE='Dec 14, 2026';
 var freshIds={};
 function wantEdit(it){var e=!!freshIds[it.id]&&!(it.note||'').trim();delete freshIds[it.id];return e}
 var tick=null, modalId=null, delArmed=false, toastT=null, toastFn=null, prevOn=false, dragging=false, homeOff=0, calSel=null, calMode='week', monOff=0, modalKind='task';
@@ -1867,19 +1870,19 @@ function splitMidnight(t){
 function recoverTimer(){
   var t=state.active&&state.tasks[state.active];if(!t||!running(t)||promptOpen)return;
   var g=t.log[t.log.length-1],hb=state.hb||g.s;
-  if(Date.now()-hb>600000){showTimerPrompt(t,g,hb);return}
+  if(Date.now()-hb>3600000){showTimerPrompt(t,g,hb);return}
   splitMidnight(t);
 }
 function showTimerPrompt(t,g,hb){
   promptOpen=true;var now=Date.now(),canTrim=hb-g.s>=60000;
-  $('modalRoot').innerHTML='<div class="overlay center" style="z-index:80"><div class="dialog" role="dialog" aria-label="Timer still running" style="max-width:480px"><h3>Timer still running</h3>'
+  $('modalRoot').innerHTML='<div class="overlay center" style="z-index:80"><div class="dialog" role="dialog" aria-label="Timer still running" style="max-width:580px"><h3>Timer still running</h3>'
     +'<p class="hint" style="margin:0">“'+esc(t.title)+'” has been running since '+fmtDay(new Date(g.s))+' '+clk(g.s)+'. The planner was last active at '+clk(hb)+'. When did you stop?</p>'
-    +'<div class="row" style="flex-wrap:wrap;gap:8px">'+(canTrim?'<button class="btn primary" data-act="tstop" data-at="'+hb+'">Stop at '+clk(hb)+'</button>':'')
-    +'<button class="btn'+(canTrim?'':' primary')+'" data-act="tstop" data-at="'+now+'">Stop now</button><button class="btn" data-act="tkeep">Keep running</button><button class="btn" data-act="tmanual">Enter time manually</button></div></div></div>';
+    +'<div class="row prow">'+(canTrim?'<button class="btn primary" data-act="tstop" data-at="'+hb+'">Stop at '+clk(hb)+'</button>':'')
+    +'<button class="btn'+(canTrim?'':' primary')+'" data-act="tstop" data-at="'+now+'">Stop now</button><button class="btn" data-act="tkeep">Keep running</button><button class="btn" data-act="tmanual">Enter manually</button></div></div></div>';
 }
 setInterval(function(){
   var t=state.active&&state.tasks[state.active];if(!t||!running(t)||promptOpen)return;
-  if(state.hb&&Date.now()-state.hb>600000){recoverTimer();return}
+  if(state.hb&&Date.now()-state.hb>3600000){recoverTimer();return}
   state.hb=Date.now();mirror();
 },20000);
 function focusNoteHTML(t,editing){
