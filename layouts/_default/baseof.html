@@ -265,5 +265,6 @@
       {{ block "main" . }}{{ end }}
       <div class="site-footer"><a href="{{ "archive/" | relURL }}">Archive</a> <span class="sep">|</span> <a href="{{ "about/" | relURL }}">About</a></div>
     </div>
+    {{ partial "analytics.html" . }}
   </body>
 </html>
