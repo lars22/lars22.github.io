@@ -9,8 +9,8 @@ disableKinds = ['taxonomy', 'term']
 
 [params]
   description = 'A small travel diary: places I visit, in photos and a few words.'
-  # GoatCounter (Besucherzähler): hier den Namen der eigenen GoatCounter-Seite eintragen, z. B. 'lars' für lars.goatcounter.com
-  goatcounter = 'lars'
+  # GoatCounter (Besucherzähler): hier den Namen der eigenen GoatCounter-Seite eintragen, z. B. 'larsblog' für larsblog.goatcounter.com
+  goatcounter = 'larsblog'
 
 # Standard-Ordner von Hugo, dazu: die Fotos aus content/ auch als "assets" verfügbar,
 # damit für die Link-Vorschau (WhatsApp & Co.) kleine Vorschaubilder erzeugt werden können.

@@ -1,7 +1,7 @@
-{{- /* GoatCounter: Besucherzähler ohne Cookies und ohne Skript, nur ein 1x1-Pixel.
+{{- /* GoatCounter: Besucherzähler ohne Cookies (Standard-Skript von gc.zgo.at).
        Aktiv, sobald in hugo.toml unter [params] "goatcounter" gesetzt ist (nur im fertigen Build, nicht im Vorschau-Server). */ -}}
 {{- with site.Params.goatcounter -}}
   {{- if and hugo.IsProduction (ne $.Kind "404") -}}
-<img src="https://{{ . }}.goatcounter.com/count?p={{ $.RelPermalink | urlquery }}&amp;t={{ $.Title | urlquery }}" alt="" width="1" height="1" referrerpolicy="no-referrer" hidden>
+<script data-goatcounter="https://{{ . }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
   {{- end -}}
 {{- end -}}
